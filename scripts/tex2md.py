@@ -127,6 +127,20 @@ def surnames(f):
     return a[0] + " et al."
 
 
+WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+         "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
+
+
+def edition(ed):
+    """plainnat edition field ("2", "Second", "2nd") -> ", 2nd edn"."""
+    ed = detex(ed).strip().lower().rstrip(".")
+    n = WORDS.get(ed) or (int(re.match(r"\d+", ed).group()) if re.match(r"\d+", ed) else None)
+    if n is None:
+        return f", {ed} edn" if ed else ""
+    suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f", {n}{suf} edn"
+
+
 def ref_entry(kind, f):
     a = authors(f)
     names = [f"{l}, {i}".strip().rstrip(",") for l, i in a]
@@ -135,7 +149,7 @@ def ref_entry(kind, f):
     title = detex(f.get("title", ""))
     if kind == "book":
         ed = f.get("edition", "")
-        ed = {"2": ", 2nd edn", "3": ", 3rd edn"}.get(ed, f", {ed}th edn" if ed else "")
+        ed = edition(ed)
         pub = detex(f.get("publisher", ""))
         addr = detex(f.get("address", ""))
         return f"{who} ({year}). *{title}*{ed}. {pub}{', ' + addr if addr else ''}."
@@ -267,6 +281,20 @@ def main(post, force=False):
     body = re.sub(r"\\begin\{(%s|assumption)\}(\[[^\]]*\])?(.*?)\\end\{\1\}" % "|".join(KINDS),
                   env, body, flags=re.S)
 
+    # "\citep{k} (not proved here)" -> "(Author, Year; not proved here)"
+    body = re.sub(r"\\citep\{([^}]*)\}\s*\(not proved here\)",
+                  r"\\citep[][not proved here]{\1}", body)
+    # dagger note under the check table -> inline note in the dagged cell:
+    # "Exact x (<note>; Author, Year; not proved here)"; the rest of the
+    # note paragraph stays as an ordinary paragraph after the list.
+    dagger = re.search(r"\\textsuperscript\{\$\\dagger\$\}(.*?)\s*\\citep\[not proved here; see\]\[\]\{([^}]*)\}\.\s*",
+                       body, flags=re.S)
+    dagger_note = ""
+    if dagger:
+        txt = dagger.group(1).strip()
+        txt = txt[:1].lower() + txt[1:]
+        dagger_note = f" ({txt}; {citealp([], dagger.group(2))}; not proved here)"
+        body = body[:dagger.start()] + body[dagger.end():]
     body = sub_macro(body, "cref", ref, opt=True)
     body = sub_macro(body, "Cref", lambda o, k: ref(o, k)[:1].upper() + ref(o, k)[1:], opt=True)
     body = sub_macro(body, "eqref", ref)
@@ -312,8 +340,33 @@ def main(post, force=False):
     body = re.sub(r"\\begin\{figure\}.*?\\end\{figure\}", figure, body, flags=re.S)
 
     # tables -> numbered lists (Substack has no tables)
+    def maths_join(a, rel, b):
+        """"$x$" rel "$(0,1)$" -> "$x\\in(0,1)$" when both are pure maths."""
+        a, b = a.strip(), b.strip()
+        if re.fullmatch(r"\$[^$]+\$", a) and re.fullmatch(r"\$[^$]+\$", b):
+            return "$" + a[1:-1] + rel + b[1:-1] + "$"
+        return f"{a} {rel.strip() or '='} {b}"
+
     def table(m):
-        rows = re.split(r"\\\\", m.group(1))
+        rows = [re.sub(r"\\(toprule|midrule|bottomrule|hline)", "", r).strip()
+                for r in re.split(r"\\\\", m.group(1))]
+        rows = [r for r in rows if r]
+        head = [c.strip() for c in rows[0].split("&")] if rows else []
+        heads = [re.sub(r"\\SAIMTableHead\{(.*)\}", r"\1", c) for c in head]
+        # wide table: first header cell names a variable, the others are its
+        # cases; each data row is "<name>[, <condition>]" with one value per
+        # case -> "$x\in<case>$[, <condition>]: $<name>=<value>$;"
+        if len(head) > 3 and not all("SAIMTableHead" in c for c in head):
+            items = []
+            for r in rows[1:]:
+                cells = [c.strip() for c in r.split("&")]
+                name, _, cond = cells[0].partition(", ")
+                for case, val in zip(heads[1:], cells[1:]):
+                    lead = maths_join(heads[0], "\\in", case) + (f", {cond}" if cond else "")
+                    items.append(f"{lead}: {maths_join(name, '=', val)};")
+            if items:
+                items[-1] = items[-1][:-1] + "."
+            return "\n\\begin{enumerate}\n" + "\n".join("\\item " + i for i in items) + "\n\\end{enumerate}\n"
         items = []
         header = True
         for r in rows:
@@ -325,7 +378,10 @@ def main(post, force=False):
                 header = False
                 continue
             if len(cells) == 3:
-                items.append(f"{cells[0]}. Exact {cells[1]}; numerical {cells[2]}.")
+                exact = cells[1]
+                if "\\dagger" in exact:
+                    exact = re.sub(r"\^\{?\\dagger\}?", "", exact) + dagger_note
+                items.append(f"{cells[0]}. Exact {exact}; numerical {cells[2]}.")
             elif len(cells) == 2:
                 items.append(f"{cells[0]}: {cells[1]};")
             else:
@@ -333,7 +389,7 @@ def main(post, force=False):
         if items and items[-1].endswith(";"):
             items[-1] = items[-1][:-1] + "."
         return "\n\\begin{enumerate}\n" + "\n".join("\\item " + i for i in items) + "\n\\end{enumerate}\n"
-    body = re.sub(r"\\begin\{tabular\}\{[^}]*\}(.*?)\\end\{tabular\}", table, body, flags=re.S)
+    body = re.sub(r"\\begin\{tabular\}\{(?:[^{}]|\{[^{}]*\})*\}(.*?)\\end\{tabular\}", table, body, flags=re.S)
 
     boxes = {"tldr": "\\textbf{TL;DR.} ", "mainresult": "", "pullquote": ""}
     for envn, lead in boxes.items():

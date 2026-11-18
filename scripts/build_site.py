@@ -58,6 +58,51 @@ def project_field(tex, name):
     return m.group(1).strip() if m else ""
 
 
+TEMPLATE = Path(__file__).resolve().parent / "site-template.html"
+# Third-party hosts a page may load scripts from. Anything else fails the
+# build (pandoc 3.1.3's default template pulls polyfill.io, a domain taken
+# over in 2024 and used to serve malicious code; site-template.html is that
+# template without it).
+SCRIPT_HOSTS = ("https://cdn.jsdelivr.net/", "https://cdnjs.cloudflare.com/")
+
+
+def tidy_maths(md):
+    """Strip spaces just inside inline $...$ (pandoc's dollar-maths reader
+    rejects "$x $" and "$ x$"). Code fences and $$...$$ are left alone."""
+    out, fence = [], False
+    for line in md.split("\n"):
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        if fence or "$" not in line or line.strip().startswith("$$"):
+            out.append(line)
+            continue
+        parts, i, opened, buf = [], 0, None, ""
+        while i < len(line):
+            c = line[i]
+            if c == "\\" and i + 1 < len(line):
+                buf += line[i:i + 2]; i += 2; continue
+            if line.startswith("$$", i):
+                buf += "$$"; i += 2; continue
+            if c == "$":
+                if opened is None:
+                    parts.append(buf); buf = ""; opened = True
+                else:
+                    parts.append("$" + buf.strip() + "$"); buf = ""; opened = None
+                i += 1; continue
+            buf += c; i += 1
+        if opened:            # unmatched $: leave the line as it was
+            out.append(line)
+            continue
+        out.append("".join(parts) + buf)
+    return "\n".join(out)
+
+
+def check_scripts(page):
+    for src in re.findall(r'<script[^>]*\ssrc="([^"]+)"', page.read_text()):
+        if not src.startswith(SCRIPT_HOSTS):
+            sys.exit(f"{page}: script from an unexpected host: {src}")
+
+
 def run(cmd, **kw):
     subprocess.run(cmd, check=True, **kw)
 
@@ -107,17 +152,19 @@ def main():
         md = re.sub(r"(?m)^\[PDF attachment:.*$", " · ".join(bar), md,
                     count=1)
         tmp = out / "_article.md"
-        tmp.write_text(md)
+        tmp.write_text(tidy_maths(md))
         title = project_field((pdir / "project.tex").read_text(),
                               "ProjectTitle")
         run(["pandoc", str(tmp), "-f", "gfm+tex_math_dollars", "-t",
-             "html5", "-s",
+             "html5", "-s", "--template", str(TEMPLATE),
              "--mathjax=https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js", "--css", "../../style.css",
              "--metadata", f"pagetitle={title} · The Quiet Theorems",
              "-A", "/dev/stdin", "-o", str(out / "index.html")],
             input=(f'<p><a href="../../">All issues</a></p>{FOOT}'),
             text=True)
         tmp.unlink()
+        check_scripts(out / "index.html")
+        check_scripts(out / "notebook.html")
         proj = (pdir / "project.tex").read_text()
         sub = project_field(proj, "ProjectSubtitle")
         date = project_field(proj, "ProjectDate")

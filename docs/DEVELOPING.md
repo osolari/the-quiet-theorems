@@ -55,7 +55,7 @@ scripts/wlen.py      X post checker (link on line 1, lead <= 280, total <= 25,00
 skills/quiet-theorems-post/SKILL.md  Claude skill for building posts
 ```
 
-File names use the prefix `qt` (`qt-01-debruijn.pdf`, `qt-01-debruijn.zip`); No. 00 keeps its published prefix `pn`. Never edit the template files in `skeleton/`; the series layer files may only gain new macros (record them in `STANDARD.md`).
+File names use the prefix `qt` (`qt-01-debruijn.pdf`, `qt-01-debruijn.zip`), No. 00 included since its reissue on 18 Nov 2026 (its first-edition `pn-00-hoeffding.zip` is in git history; its Substack slug keeps `probability-notes-...`). Never edit the template files in `skeleton/`; the series layer files may only gain new macros (record them in `STANDARD.md`).
 
 ## Usage
 
@@ -96,5 +96,6 @@ The site is built from committed artefacts (no TeX needed) and lives only on the
 
 - Automatic: pushing `main` runs `.github/workflows/pages.yml`, which builds `site/` and force-pushes it to `gh-pages`. In the repository settings set Pages to "Deploy from a branch", `gh-pages`, `/ (root)`.
 - Manual: `make pages PUSH=1 PAGES_REPO=osolari/the-quiet-theorems`.
+- Pages are rendered with `scripts/site-template.html`, pandoc 3.1.3's default HTML template minus its `polyfill.io` script (that domain was taken over in 2024 and served malicious code). `build_site.py` fails if any page loads a script from a host other than cdn.jsdelivr.net (MathJax) or cdnjs.cloudflare.com (notebook pages), and strips spaces just inside inline `$...$`, which pandoc's dollar-maths reader rejects.
 - Before approval a post session previews the post's page with `make site SITE_ALL=1` (drafts included, local only); the deployed site never shows drafts.
 - Only posts whose `meta.json` status is `accepted` or `published` are on the site; each page renders the post's `substack/article.md` with links to the PDFs, notebook, LaTeX source and the Substack and X posts; the index links the Substack publication. The Overleaf zip is not on the site (build it with `make zip`). Drafts are still visible on `main` if the repository is public.

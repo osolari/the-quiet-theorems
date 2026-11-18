@@ -22,7 +22,7 @@ Everything issue-specific lives in `docs/posts/NN-slug/` (NN two digits, slug lo
 | `substack/<slug>-figure.png` (`-N.png` if several) | `make formats` | the PDF's TikZ figures, as uploaded to Substack |
 | `notebook.ipynb` | `make formats` | executed notebook: title, TL;DR, result, check list, check code, figures |
 
-Never edit generated files by hand: change the source and regenerate. Published posts are records: their Substack article, figures and Overleaf package are frozen. No. 00 was published under the series' earlier name, *Probability Notes*, with the file prefix `pn`; every later post uses *The Quiet Theorems* and the prefix `qt` (set by `series` and `prefix` in `meta.json`). The one exception to "never edit generated files" is `substack/article.md`: it is generated as a draft, finished by hand to the Substack house style, and frozen (`meta.json` `substack.frozen: true`) the moment it is published; `make formats` then leaves it and its figures untouched. The reference is No. 00 (`docs/posts/00-hoeffding/`), published on Substack on 9 Nov 2026.
+Never edit generated files by hand: change the source and regenerate. Published posts are records: their Substack article, figures and Overleaf package are frozen. No. 00 first appeared on 9 Nov 2026 under the series' earlier name, *Probability Notes*, and was reissued in place on 18 Nov 2026 as *The Quiet Theorems No. 00*; every post now uses *The Quiet Theorems* and the prefix `qt` (set by `series` and `prefix` in `meta.json`). Its Substack URL keeps the original slug `probability-notes-no-00-hoeffdings`: never change a published slug. The one exception to "never edit generated files" is `substack/article.md`: it is generated as a draft, finished by hand to the Substack house style, and frozen (`meta.json` `substack.frozen: true`) the moment it is published; `make formats` then leaves it and its figures untouched. The reference is No. 00 (`docs/posts/00-hoeffding/`), published on Substack on 9 Nov 2026.
 
 ## 1. Pick the topic
 
@@ -54,6 +54,7 @@ Scope: theorems from probability, statistics and machine learning (including res
 ## 5. Write the posts
 
 - `post.txt` is one X Premium long post, with the post's plot attached (`substack/<slug>-figure.png`; the first figure if there are several). Line 1: `<Title> (The Quiet Theorems No. NN): [link]`. Line 2: a one-sentence hook on what the plot shows. These two lines are the lead: at most 280 weighted, so the lead and the plot appear before X's "Show more". After a blank line: "Originator (Year) showed that", the formula on its own line, the weakest condition and what the symbols are; then the meaning in words and the familiar fact it sharpens; then one consequence with its attribution. The link appears only on line 1. Aim for 600 to 1,500 weighted in total (hard limit 25,000). `make tweets` fails if line 1 lacks the link, the lead exceeds 280, the total exceeds 25,000 or the plot is missing; it prints the file to attach.
+- Every symbol labelled in the plot is defined in the post's text, preferably in the hook line (No. 00's hook names D, the plotted function).
 - Plain text, Unicode maths, no hashtags, emoji or @-mentions. Weights: a URL or `[link]` counts 23; characters outside X's weight-1 ranges count 2.
 - `[link]` is replaced by the post's Substack URL only at publication (step 10).
 
@@ -74,7 +75,8 @@ make verify P=NN-slug    # links resolve, no leftover LaTeX, PDF line present, O
 ```
 
 - `substack/<slug>-figure.png`: the TikZ pictures inside `figure` environments, rendered by `scripts/figures.py` with the post's class and macros. References and citations inside a figure (`\cref`, `\eqref`, `\citet`) resolve from the A4 build; the export fails on anything unresolved or on "??" in the rendered figure, so never work around it by deleting the reference.
-- `substack/article.md`: drafted from `main.tex` by `scripts/tex2md.py`, then finished by hand against the house style in step 7a. Read it rendered once.
+- `substack/article.md`: drafted from `main.tex` by `scripts/tex2md.py`, then finished by hand against the house style in step 7a. Read it rendered once. The converter already turns tables into numbered lists (symbol table "symbol: meaning;", check table "Case. Exact x; numerical y.", a wide table of cases into "$x\in(a,b)$: $D=v$;"), a dagger note under the check table into an inline "(note; Author, Year; not proved here)", `\citep{k} (not proved here)` into "(Author, Year; not proved here)" and BibTeX editions into "2nd edn"; check those spots, do not redo them.
+- Figures: every `substack/*.png` must be opaque with a white background (`make verify` checks), as Substack and X display it.
 - `notebook.ipynb`: built by `scripts/make_notebook.py` from `substack/article.md` (title, TL;DR, Result, check list) and the code files; executed with stored outputs. Rebuild it after hand-finishing the article.
 
 Then preview the post's web page, drafts included:
@@ -119,10 +121,11 @@ Two stages. The draft is created before approval and is part of the package; pub
 
 ### Publish (after approval, on the author's word)
 
-1. Reload the draft. Never edit one draft in two browsers or tabs at once: the stale one gets HTTP 409 and Publish fails silently.
-2. Check the preview (including exactly one subscribe box, at the end), then publish. The banner "may be truncated in some email clients" is a warning only; it does not block publishing.
-3. Archive the Overleaf package that matches what was published: `make zip P=NN-slug` and copy `dist/qt-NN-slug.zip` to `docs/posts/NN-slug/qt-NN-slug.zip`; set `package_frozen: true`.
-4. Record in `meta.json` `substack`: `url`, `published` (ISO time), `audience`, `pdf_attachment` (the file URL Substack assigns), `pdf_attached` (which build), `images` (file name to Substack image URL), `byline`; set `frozen: true` and `links.substack`. Add the published-on line to the article head (it is the record of what was published).
+1. One session owns a live post at a time. Reload the draft and confirm it has not changed since you last saw it (for example, the `updated_at` of `GET https://omidsolari.substack.com/api/v1/drafts/<draft_id>` is unchanged). Never edit one draft in two browsers or tabs at once: the stale one gets HTTP 409 and Publish fails silently.
+2. Check the preview (including exactly one subscribe box, at the end), then publish ("Update" for a post that is already live). The banner "may be truncated in some email clients" is a warning only; it does not block publishing.
+3. Confirm it took: the publish or update click can close its dialog without publishing. Before recording anything, check that the public post (`https://omidsolari.substack.com/p/<slug>`, or `GET /api/v1/posts/<slug>`) shows the new title and body, and, if the network log is visible, that the publish request returned 200.
+4. Archive the Overleaf package that matches what was published: `make zip P=NN-slug` and copy `dist/qt-NN-slug.zip` to `docs/posts/NN-slug/qt-NN-slug.zip`; set `package_frozen: true`.
+5. Record in `meta.json` `substack`: `url`, `published` (ISO time of first publication), `revised` (ISO date, only for an in-place re-publication), `audience`, `pdf_attachment` (the file URL Substack assigns), `pdf_attached` (which build), `images` (file name to Substack image URL), `byline`; set `frozen: true` and `links.substack`. Add the published-on line to the article head (it is the record of what was published).
 
 ## 8. Package
 

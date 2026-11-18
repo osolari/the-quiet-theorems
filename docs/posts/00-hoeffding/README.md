@@ -60,7 +60,7 @@ Keep in sync with `meta.json`.
 
 ## Open points (development session)
 
-1. **Shared files still describe No. 00 as `pn` / Probability Notes:** `skills/quiet-theorems-post/SKILL.md`, `docs/POST_GUIDE.md`, `STANDARD.md` and `docs/DEVELOPING.md` ("No. 00 keeps its published prefix `pn`"). These are for the development session.
+1. ~~**Shared files still describe No. 00 as `pn` / Probability Notes:**~~ resolved 18 Nov 2026 by the development session. `skills/quiet-theorems-post/SKILL.md`, `docs/POST_GUIDE.md`, `STANDARD.md` and `docs/DEVELOPING.md` ("No. 00 keeps its published prefix `pn`"). These are for the development session.
 2. **Site: `polyfill.io` script.** Pandoc 3.1.3's default HTML template adds `<script src="https://polyfill.io/v3/polyfill.min.js?features=es6">` when run with `--mathjax`. The domain was taken over in 2024 and served malicious code. `scripts/build_site.py` should use its own template, or strip the tag, and the site be redeployed. This is for the development session and is urgent.
 3. **Site: maths written with a space before the closing `$`** (as in the 9 Nov article) is rejected by pandoc's dollar-maths reader. The revised article has none, but `build_site.py` could normalise this for robustness.
 4. **Screen PDF:** 15 pp.; the author card shares p. 13 with the references.
