@@ -3,7 +3,7 @@
   "slug": "debruijn",
   "series": "The Quiet Theorems",
   "prefix": "qt",
-  "package_frozen": false,
+  "package_frozen": true,
   "status": "published",
   "date": "2026-11-18",
   "links": {
