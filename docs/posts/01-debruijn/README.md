@@ -8,7 +8,7 @@ d/dt h(X + √t Z) = ½ J(X + √t Z) (de Bruijn; Stam, 1959).
 | Backlog rank | 1 |
 | Package | [`qt-01-debruijn.zip`](qt-01-debruijn.zip) (archived as published; `make zip` copies it) |
 | PDF | [A4](pdf/qt-01-debruijn.pdf) (12 pp.), [screen](pdf/qt-01-debruijn-screen.pdf) (15 pp.) |
-| X post | [`post.txt`](post.txt) (one long post: lead 237 / 280, total 764; attach `substack/debruijn-figure.png`) |
+| X post | [`post.txt`](post.txt) (one long post: lead 270 / 280, total 1205; attach `substack/debruijn-figure.png`; rewritten 18 Dec 2026 to the X Premium standard: Y_t, Z and J defined for the plot, both bounds read off the plot, I-MMSE stated with its variables) |
 | Substack article | [`substack/article.md`](substack/article.md) (hand-finished; frozen as published 18 Nov 2026), figure [`debruijn-figure.png`](substack/debruijn-figure.png) |
 | Notebook | [`notebook.ipynb`](notebook.ipynb) (executed) |
 | Metadata | [`meta.json`](meta.json) (status, links, Substack details) |

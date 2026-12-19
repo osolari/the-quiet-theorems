@@ -1,10 +1,12 @@
 De Bruijn's identity (The Quiet Theorems No. 01): https://omidsolari.substack.com/p/the-quiet-theorems-no-01-de-bruijns
-Plotted: noise variance t times the Fisher information of X + √t Z, for X = ±1 and for Gaussian X with the same variance. The Gaussian curve is lowest throughout.
+Plotted: t times the Fisher information J of Y_t = X + √t Z, Z standard normal, for X = ±1 with equal probability and for Gaussian X of the same variance. The Gaussian curve is lowest throughout.
 
-Add independent Gaussian noise of variance t to X. De Bruijn's identity, published by Stam (1959), gives the rate at which its entropy grows:
-d/dt h(X + √t Z) = ½ J(X + √t Z)
-for every X with finite variance. h is differential entropy and J is Fisher information.
+Stam (1959) published de Bruijn's identity: for every X with finite variance and every t > 0,
+d/dt h(Y_t) = ½ J(Y_t),
+where h is differential entropy and J(Y_t) is the mean squared slope of the log-density of Y_t. No smoothness is needed, and X may be discrete: the noise supplies the regularity.
 
-So half the Fisher information is the rate at which Gaussian smoothing creates entropy, even for discrete X.
+Adding noise spreads a distribution out, so its entropy rises. The identity gives the exact rate: half the Fisher information.
 
-If Var X = σ², then 1/(σ²+t) ≤ J ≤ 1/t, so Gaussian inputs gain entropy most slowly. Equivalently, dI/dsnr = ½ mmse (Guo, Shamai and Verdú, 2005).
+If Var X = σ², then 1/(σ² + t) ≤ J(Y_t) ≤ 1/t, with equality on the left exactly when X is Gaussian. These are the plot's two bounds: among inputs of the same variance, Gaussian ones gain entropy most slowly, and no input gains it faster than pure noise.
+
+In the signal-to-noise ratio s = 1/t, the identity becomes dI/ds = ½ mmse, where I is the mutual information between X and Y_t and mmse is the mean-square error of the best estimate of X from Y_t: the I-MMSE relation of Guo, Shamai and Verdú (2005).
