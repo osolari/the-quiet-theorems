@@ -4,7 +4,7 @@ d/dt h(X + √t Z) = ½ J(X + √t Z) (de Bruijn; Stam, 1959).
 
 | Field | Value |
 |---|---|
-| Status | Published 18 Nov 2026 |
+| Status | Published 18 Nov 2026; revised edition 18 Dec 2026 (two wording changes in the setup, live post edited in place) |
 | Backlog rank | 1 |
 | Package | [`qt-01-debruijn.zip`](qt-01-debruijn.zip) (archived as published; `make zip` copies it) |
 | PDF | [A4](pdf/qt-01-debruijn.pdf) (12 pp.), [screen](pdf/qt-01-debruijn-screen.pdf) (15 pp.) |

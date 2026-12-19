@@ -3,7 +3,7 @@
   "slug": "debruijn",
   "series": "The Quiet Theorems",
   "prefix": "qt",
-  "package_frozen": true,
+  "package_frozen": false,
   "status": "published",
   "date": "2026-11-18",
   "links": {
@@ -23,6 +23,7 @@
       "debruijn-figure.png": "https://substack-post-media.s3.amazonaws.com/public/images/be0123db-91ee-4979-9ac9-7ab5acd9519b_650x464.png"
     },
     "byline": "Omid Solari",
-    "frozen": true
+    "frozen": true,
+    "revised": "2026-12-18"
   }
 }

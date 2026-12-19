@@ -2,7 +2,7 @@
 
 *Under Gaussian smoothing, differential entropy grows at exactly half the rate of Fisher information*
 
-Published 18 November 2026: https://omidsolari.substack.com/p/the-quiet-theorems-no-01-de-bruijns
+Published 18 November 2026, revised 18 December 2026: https://omidsolari.substack.com/p/the-quiet-theorems-no-01-de-bruijns
 
 > **TL;DR.** Adding independent Gaussian noise to a random variable makes it more spread out, so its differential entropy grows with the noise variance. De Bruijn’s identity, published by Stam (1959), gives the rate exactly: the derivative of the entropy with respect to the noise variance is half the Fisher information of the noisy variable. Half the Fisher information is therefore the rate at which Gaussian smoothing creates entropy.
 
@@ -28,7 +28,7 @@ $J(Y_t)$ is the Fisher information of the location family $\{p_t(\cdot-\theta):\
 
 **Assumption A1.** $\mathbb{E}X^2<\infty$.
 
-Statements of the identity often assume that $X$ has a smooth density; none is needed here, because the Gaussian noise supplies the regularity. A1 is used only to make $h(Y_t)$ finite and to control the tails of $\log p_t$.
+Statements of the identity often assume that $X$ has a smooth density; none is needed here, because the Gaussian noise supplies the regularity. In the proof of the theorem, A1 is used only to make $h(Y_t)$ finite and to control the tails of $\log p_t$; the corollaries also need $\sigma^2$. Finite variance is sufficient for the proof below; it is not shown to be necessary.
 
 ## Result
 
