@@ -1,0 +1,10 @@
+Title (The Quiet Theorems No. NN): [link]
+One-sentence hook: what the attached plot shows and why it is surprising.
+
+Originator (Year) showed that
+formula
+under <the weakest condition>. What the symbols are.
+
+What it means in words, and the familiar fact it sharpens.
+
+One consequence, with its attribution (Author, Year).
