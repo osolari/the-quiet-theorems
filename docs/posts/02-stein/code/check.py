@@ -88,9 +88,9 @@ print(f"sin:  E g'^2 = {d:.6f}, exact"
       f" {(1 + np.exp(-2)) / 2:.6f}")
 
 # 8. Defect of W = a eps + sqrt(1 - a^2) Z for
-#    g(w) = sin(u w): closed form and quadrature.
+#    g(w) = sin(u w)/u: closed form, quadrature.
 def Dexact(a, u):
-    return (a * np.exp(-(1 - a * a) * u * u / 2)
+    return (a / u * np.exp(-(1 - a*a) * u*u / 2)
             * (np.sin(a * u) - a * u * np.cos(a * u)))
 
 def EW(f, a):      # E f(W)
@@ -99,9 +99,9 @@ def EW(f, a):      # E f(W)
                for e in (-1, 1))
 
 u = 2.0
-for a in (1.0, 0.95, 0.9, 0.8, 0.0):
-    l = EW(lambda w: w * np.sin(u * w), a)
-    r = EW(lambda w: u * np.cos(u * w), a)
+for a in (1.0, 0.9, 0.8, 0.5, 0.0):
+    l = EW(lambda w: w * np.sin(u * w) / u, a)
+    r = EW(lambda w: np.cos(u * w), a)
     d = round(l - r, 4) + 0.0
     print(f"a = {a:4.2f}: {l:7.4f} {r:7.4f}"
           f" {d:7.4f}  exact {Dexact(a, u):7.4f}")

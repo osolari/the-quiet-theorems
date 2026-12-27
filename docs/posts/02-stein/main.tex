@@ -35,7 +35,7 @@ Let $Z\sim\Normal(0,1)$ on a probability space $(\Omega,\mathcal F,\Prob)$, and 
 $\varphi(z)=(2\pi)^{-1/2}e^{-z^2/2}$, $\Phi$ & density and CDF of $Z$\\
 $g'$ & derivative of $g$ (almost everywhere)\\
 $C_b$ & bounded continuous functions on $\R$\\
-$C_b^1$ & bounded, with bounded continuous derivative\\
+$C_b^1$ & functions in $C_b$ with derivative in $C_b$\\
 $\|h\|=\sup_x|h(x)|$ & supremum norm\\
 $Nh=\E h(Z)$ & Gaussian mean of $h\in C_b$\\
 $D_g(W)=\E[Wg(W)]-\E[g'(W)]$ & defect of $W$ at $g$\\
@@ -43,13 +43,13 @@ $D_g(W)=\E[Wg(W)]-\E[g'(W)]$ & defect of $W$ at $g$\\
 \end{tabular}
 \end{center}
 
-The density satisfies $\varphi'(z)=-z\varphi(z)$; everything below comes from this equation.
+The density satisfies $\varphi'(z)=-z\varphi(z)$, and the identity rests on this equation.
 
 \begin{assumption}\label{as:ac}
 $g\colon\R\to\R$ is absolutely continuous on every bounded interval, that is, $g(x)=g(0)+\int_0^xg'(y)\dd y$ for all $x$ with $g'$ integrable on bounded intervals, and $\E|g'(Z)|<\infty$.
 \end{assumption}
 
-The identity is often stated for smooth $g$, or with the extra conditions $g(z)\varphi(z)\to0$ as $|z|\to\infty$ and $\E|Zg(Z)|<\infty$. All of these are stronger than needed: \cref{as:ac} allows kinks and unbounded derivatives, and it implies the other two conditions (\cref{thm:main} and \cref{rem:boundary}). Since $\E|g'(Z)|<\infty$ is what makes $\E[g'(Z)]$ a finite expectation, nothing is assumed beyond absolute continuity and a meaningful right-hand side. Absolute continuity itself cannot be dropped (see the worked example).
+The identity is often stated for smooth $g$, or with the extra conditions $g(z)\varphi(z)\to0$ as $|z|\to\infty$ and $\E|Zg(Z)|<\infty$. Smoothness is stronger than needed: \cref{as:ac} allows kinks and unbounded derivatives. The two extra conditions are redundant, because \cref{as:ac} implies both (\cref{rem:boundary} and \cref{thm:main}). Since $\E|g'(Z)|<\infty$ only says that $\E[g'(Z)]$ is a finite expectation, nothing is assumed beyond absolute continuity and a meaningful right-hand side. Absolute continuity itself cannot be dropped (see the worked example).
 
 % =====================================================================
 \SecResult
@@ -75,11 +75,11 @@ Under \cref{as:ac} the boundary term of the integration by parts vanishes by its
 \[
 |g(z)-g(0)|\,\varphi(z)\le\int_0^{\infty}|g'(y)|\,\varphi(y)\,\ind{y<z}\,\frac{\varphi(z)}{\varphi(y)}\dd y .
 \]
-For $y<z$ the ratio is at most $1$, and for fixed $y$ it tends to $0$ as $z\to\infty$. The integrand is therefore dominated by the integrable function $|g'|\varphi$ and tends to $0$ pointwise, so the integral tends to $0$ by dominated convergence. The case $z<0$ is the same.
+For $0\le y<z$ the ratio is at most $1$, and for fixed $y$ it tends to $0$ as $z\to\infty$. The integrand is therefore dominated by the integrable function $|g'|\varphi$ and tends to $0$ pointwise, so the integral tends to $0$ by dominated convergence. The case $z<0$ is the same.
 \end{remark}
 
 \begin{remark}\label[remark]{rem:integrable}
-Part (ii) does not need $\E|W|<\infty$ as a separate assumption. The function $\arctan$ is in $C_b^1$ and $|w|\le1+\tfrac4\pi\,w\arctan w$ for all $w$, since $\arctan|w|\ge\pi/4$ for $|w|\ge1$. Integrability of $W\arctan W$ therefore gives $\E|W|<\infty$.
+Part (ii) does not need $\E|W|<\infty$ as a separate assumption. The function $\arctan$ is in $C_b^1$ and $|w|\le1+\tfrac4\pi\,w\arctan w$ for all $w$, since $\arctan|w|\ge\pi/4$ for $|w|\ge1$. As $W\arctan W$ is integrable by hypothesis, $\E|W|<\infty$.
 \end{remark}
 
 % =====================================================================
@@ -98,11 +98,11 @@ and for every $y\ge0$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-Since $\varphi'(z)=-z\varphi(z)$ and $\varphi(z)\to0$ as $|z|\to\infty$, integrating $-\varphi'$ over $(y,\infty)$ and $(-\infty,y)$ gives \eqref{eq:tail}. For $y\ge0$, the substitution $z=y+s$ and $\varphi(y+s)=\varphi(y)\,e^{-ys-s^2/2}$ give
+Since $\varphi'(z)=-z\varphi(z)$ and $\varphi(z)\to0$ as $|z|\to\infty$, integrating $-\varphi'$ over $(y,\infty)$ and $(-\infty,y)$ gives \eqref{eq:tail}. For $y\ge0$, the substitution $z=y+t$ and $\varphi(y+t)=\varphi(y)\,e^{-yt-t^2/2}$ give
 \[
-\frac{1-\Phi(y)}{\varphi(y)}=\int_0^\infty e^{-ys-s^2/2}\dd s .
+\frac{1-\Phi(y)}{\varphi(y)}=\int_0^\infty e^{-yt-t^2/2}\dd t .
 \]
-Dropping $e^{-ys}\le1$ bounds the right side by $\int_0^\infty e^{-s^2/2}\dd s=\sqrt{\pi/2}$. Dropping $e^{-s^2/2}\le1$ instead bounds it by $\int_0^\infty e^{-ys}\dd s=1/y$ for $y>0$; for $y=0$ the second bound in \eqref{eq:mills} is trivial.
+Since $e^{-yt}\le1$, the right side is at most $\int_0^\infty e^{-t^2/2}\dd t=\sqrt{\pi/2}$. Since $e^{-t^2/2}\le1$, it is also at most $\int_0^\infty e^{-yt}\dd t=1/y$ for $y>0$; for $y=0$ the second bound in \eqref{eq:mills} is trivial.
 \end{proof}
 
 \begin{lemma}\label[lemma]{lem:stein}
@@ -161,16 +161,16 @@ So $\E h(W)=\E h(Z)$ for every bounded continuous $h$. Such expectations determi
 \end{proof}
 
 \paragraph{Alternative route to (ii).}
-Sines and cosines are enough. Suppose $\E|W|<\infty$ and \eqref{eq:conv} holds for $g(w)=\cos(uw)$ and $g(w)=\sin(uw)$, for every $u>0$. Combining the two, $\E[We^{iuW}]=iu\,\psi(u)$ with $\psi(u)=\E e^{iuW}$. Because $|We^{iuW}|\le|W|$, dominated convergence allows differentiation under the expectation: $\psi'(u)=i\,\E[We^{iuW}]=-u\,\psi(u)$. With $\psi(0)=1$ and $\psi$ continuous, $\psi(u)=e^{-u^2/2}$ for $u\ge0$, and for $u<0$ by complex conjugation. This is the characteristic function of $\Normal(0,1)$.
+Sines and cosines are enough. Suppose $\E|W|<\infty$ and \eqref{eq:conv} holds for $g(w)=\cos(uw)$ and $g(w)=\sin(uw)$, for every $u>0$. Combining the two, $\E[We^{iuW}]=iu\,\psi(u)$ with $\psi(u)=\E e^{iuW}$. Because $|We^{iuW}|\le|W|$, dominated convergence allows differentiation under the expectation: $\psi'(u)=i\,\E[We^{iuW}]=-u\,\psi(u)$. Solving this equation with $\psi(0)=1$ gives $\psi(u)=e^{-u^2/2}$ for $u\ge0$, and complex conjugation extends it to $u<0$. This is the characteristic function of $\Normal(0,1)$.
 
 % =====================================================================
 \SecInsight
 
 \begin{enumerate}
 \item \textbf{Multiplying by $Z$ differentiates.} Averaged against the Gaussian, multiplication by $Z$ does the work of a derivative. If $z\mapsto g(x+\sigma z)$ satisfies \cref{as:ac} for some $\sigma>0$, then \eqref{eq:main} applied to it gives $\E[g'(x+\sigma Z)]=\sigma^{-1}\E[Zg(x+\sigma Z)]$: the average slope of $g$ around $x$ is computed from values of $g$ alone.
-\item \textbf{Each $g$ is a test, and only the Gaussian passes them all.} The function $g\equiv1$ asks for $\E W=0$, and $g(w)=w$ asks for $\E W^2=1$. Each further $g$ asks for one more fact about $W$. By part (ii) no other distribution passes every test in $C_b^1$, and by the alternative route the tests $\cos(uw)$ and $\sin(uw)$ already suffice.
-\item \textbf{The defect measures the distance to the Gaussian.} The first two equalities in \eqref{eq:transfer} hold for every $W$ with $\E|W|<\infty$. They express the error $\E h(W)-\E h(Z)$ of a Gaussian approximation as an expectation over $W$ alone. This formula is the starting point of the error bounds of \citet{stein1972}.
-\item \textbf{The multiplier is the score.} If $X$ has a positive continuously differentiable density $p$ with score $s=(\log p)'$, and $g$ is continuously differentiable and vanishes outside a bounded interval, then $\int(gp)'\dd x=0$ gives $\E[g'(X)]=-\E[s(X)g(X)]$. For the Gaussian $s(z)=-z$, which is \eqref{eq:main}. The score does not involve the normalising constant of $p$, so such identities can test the fit of unnormalised models \citep{liu2016}.
+\item \textbf{Each $g$ is a test, and only the Gaussian passes them all.} Each $g$ gives one equation that the law of $W$ must satisfy: $g\equiv1$ asks for $\E W=0$, and the unbounded $g(w)=w$ asks for $\E W^2=1$. By part (ii) no other distribution passes every test in $C_b^1$, and by the alternative route the tests $\cos(uw)$ and $\sin(uw)$ already suffice.
+\item \textbf{The defect is the error of a Gaussian approximation.} The first two equalities in \eqref{eq:transfer} hold for every $W$ with $\E|W|<\infty$. They write the error $\E h(W)-\E h(Z)$ of replacing $W$ by $Z$ as an expectation over $W$ alone. This formula is the starting point of the error bounds of \citet{stein1972}.
+\item \textbf{The multiplier is the score.} If $X$ has a positive continuously differentiable density $p$ with score $\rho=(\log p)'$, and $g$ is continuously differentiable and vanishes outside a bounded interval, then $\int(gp)'\dd x=0$ gives $\E[g'(X)]=-\E[\rho(X)g(X)]$. For the Gaussian, $\rho(z)=-z$ and this is \eqref{eq:main}. The score does not involve the normalising constant of $p$, so such identities can test the fit of unnormalised models \citep{liu2016}.
 \end{enumerate}
 
 \begin{pullquote}
@@ -191,7 +191,7 @@ Let $X\sim\Normal(\mu,\Sigma)$ in $\R^d$, with $\Sigma$ possibly singular, and l
 \end{corollary}
 \begin{proof}
 \step{Standard case, one coordinate}
-Let $X=Z=(Z_1,\dots,Z_d)$ have independent $\Normal(0,1)$ coordinates and let $Z'$ be an independent copy. Fix $j$ and let $Z^{(j)}$ be $Z$ with $Z_j$ replaced by $Z_j'$. By Tonelli's theorem, for almost every value of the other coordinates, $k(z)=g(\dots,Z_{j-1},z,Z_{j+1},\dots)$ satisfies \cref{as:ac}. The proof of \cref{thm:main} gives $\E|Z_j(k(Z_j)-k(0))|\le\E|k'(Z_j)|$. The same exchange of integrals, with $1-\Phi$ in place of $\varphi$ and then \eqref{eq:mills}, gives
+Let $X=Z=(Z_1,\dots,Z_d)$ have independent $\Normal(0,1)$ coordinates and let $Z'$ be an independent copy. Fix $j$ and let $Z^{(j)}$ be $Z$ with $Z_j$ replaced by $Z_j'$. By Tonelli's theorem, for almost every value of the other coordinates, $k(z)=g(\dots,Z_{j-1},z,Z_{j+1},\dots)$ satisfies \cref{as:ac}. The proof of \cref{thm:main} gives $\E|Z_j(k(Z_j)-k(0))|\le\E|k'(Z_j)|$. The same exchange of integrals without the factor $|z|$, followed by \eqref{eq:mills}, gives
 \[
 \E|k(Z_j)-k(0)|\le\int_{\R}|k'(y)|\big(1-\Phi(|y|)\big)\dd y\le\sqrt{\pi/2}\;\E|k'(Z_j)| .
 \]
@@ -211,7 +211,7 @@ By \cref{thm:main}, $\E[Z_jk(Z_j)]=\E[k'(Z_j)]$ for almost every value of the ot
 Write $\Sigma=AA^{\mathsf T}$ with $A$ square, so that $X$ has the law of $\mu+AZ$. The function $G(z)=g(\mu+Az)$ is continuously differentiable with $\nabla G(z)=A^{\mathsf T}\nabla g(\mu+Az)$, so $\E\|\nabla G(Z)\|\le\|A\|\,\E\|\nabla g(X)\|<\infty$. By the standard case, $\E[\|AZ\|\,|G(Z)|]<\infty$ and $\E[(X-\mu)g(X)]=A\,\E[Z\,G(Z)]=A\,\E[\nabla G(Z)]=AA^{\mathsf T}\,\E[\nabla g(X)]$.
 \end{proof}
 
-For $Y\sim\Normal(\theta,\sigma^2I_d)$ and $g=(g_1,\dots,g_d)$, applying \eqref{eq:multi} to each $g_j$ and summing gives $\E[(Y-\theta)^{\mathsf T}g(Y)]=\sigma^2\,\E[\sum_j\partial_jg_j(Y)]$. The integrand on the right does not contain the unknown mean $\theta$, and this is what lets \citet{stein1981} estimate the risk of an estimator from $Y$ alone; that is Stein's unbiased risk estimate, the subject of No.~03. If $\theta$ is itself random, writing the right-hand side through the score of the marginal density of $Y$, as in the fourth insight, gives Tweedie's formula for $\E[\theta\mid Y]$, the subject of No.~04.
+For $Y\sim\Normal(\theta,\sigma^2I_d)$ and $g=(g_1,\dots,g_d)$ with each $g_j$ as in \cref{cor:multi}, applying \eqref{eq:multi} to each $g_j$ and summing gives $\E[(Y-\theta)^{\mathsf T}g(Y)]=\sigma^2\,\E[\sum_j\partial_jg_j(Y)]$. The integrand on the right does not contain the unknown mean $\theta$, and this is what lets \citet{stein1981} estimate the risk of an estimator from $Y$ alone when $\sigma^2$ is known. The result is Stein's unbiased risk estimate, the subject of No.~03. If $\theta$ is itself random, writing the right-hand side through the score of the marginal density of $Y$, as in the fourth insight, gives Tweedie's formula for $\E[\theta\mid Y]$, the subject of No.~04.
 
 \subsection{Gaussian moments}
 \begin{corollary}\label[corollary]{cor:moments}
@@ -243,90 +243,85 @@ since $z$ and $G(z)$ have the same sign. Taking expectations and applying \eqref
 \]
 
 \step{Equality}
-Suppose that equality holds. The difference of the two sides of \eqref{eq:cs} is continuous, non-negative and has mean $0$ under a positive density, so it vanishes for every $z$. Equality in Cauchy--Schwarz on $[0,z]$ for every $z>0$ makes $g'$ equal to a constant $\beta_+$ almost everywhere on $(0,\infty)$; likewise $g'=\beta_-$ almost everywhere on $(-\infty,0)$. The first inequality is an equality only if $\E g(Z)=g(0)$. Here $\E g(Z)-g(0)=\beta_+\E[Z\ind{Z>0}]+\beta_-\E[Z\ind{Z<0}]=(\beta_+-\beta_-)\varphi(0)$ by \eqref{eq:tail}, so $\beta_+=\beta_-$. Conversely, for $g(z)=\alpha+\beta z$ both sides of \eqref{eq:poincare} equal $\beta^2$.
+Suppose that equality holds. The difference of the two sides of \eqref{eq:cs} is continuous, non-negative and has mean $0$ under a positive density, so it vanishes for every $z$. Equality in Cauchy--Schwarz on $[0,z]$ for every $z>0$ makes $g'$ equal to a constant $\beta_+$ almost everywhere on $(0,\infty)$; likewise $g'=\beta_-$ almost everywhere on $(-\infty,0)$. The first inequality in the last display is then also an equality, so $\E g(Z)=g(0)$. But $\E g(Z)-g(0)=\beta_+\E[Z\ind{Z>0}]+\beta_-\E[Z\ind{Z<0}]=(\beta_+-\beta_-)\varphi(0)$ by \eqref{eq:tail}, so $\beta_+=\beta_-$. Conversely, for $g(z)=\alpha+\beta z$ both sides of \eqref{eq:poincare} equal $\beta^2$.
 \end{proof}
 
 % =====================================================================
 \SecExample
 
 \paragraph{A jump breaks the identity.}
-Let $g(z)=\ind{z>0}$. Its derivative is $0$ except at one point, so $\E[g'(Z)]=0$, but $\E[Zg(Z)]=\int_0^\infty z\varphi(z)\dd z=\varphi(0)\approx0.3989$ by \eqref{eq:tail}. The integral of $g'$ does not recover $g$, and the missing mass is the jump times the density at the jump. Differentiability almost everywhere is therefore not enough.
+Let $g(z)=\ind{z>0}$. Its derivative is $0$ except at $z=0$, where it does not exist, so $\E[g'(Z)]=0$, but $\E[Zg(Z)]=\int_0^\infty z\varphi(z)\dd z=\varphi(0)\approx0.3989$ by \eqref{eq:tail}. The integral of $g'$ does not recover $g$, and the missing mass is the jump times the density at the jump. Differentiability almost everywhere is therefore not enough.
 
 \paragraph{A family approaching the Gaussian.}
 Let $\varepsilon=\pm1$ with probability $\tfrac12$ each, independent of $Z$, and for $0\le a\le1$ let
 \[
 W_a=a\,\varepsilon+s\,Z,\qquad s=\sqrt{1-a^2} .
 \]
-Then $W_0=Z$ is Gaussian and $W_1=\varepsilon$ is a fair sign. Every $W_a$ has mean $0$ and variance $a^2+s^2=1$, so all of them pass the tests $g\equiv1$ and $g(w)=w$.
+Then $W_0=Z$ is Gaussian and $W_1=\varepsilon$ is a random sign. Every $W_a$ has mean $0$ and variance $a^2+s^2=1$, so all of them pass the tests $g\equiv1$ and $g(w)=w$.
 
 \paragraph{The defect in closed form.}
 Let $g\in C_b^1$. Given $\varepsilon$, \eqref{eq:main} applied to $z\mapsto g(a\varepsilon+sz)$ gives $\E[Zg(W_a)]=s\,\E[g'(W_a)]$. Hence $\E[W_ag(W_a)]=a\,\E[\varepsilon g(W_a)]+s^2\,\E[g'(W_a)]$, and since $s^2-1=-a^2$,
 \[
 D_g(W_a)=a\,\E[\varepsilon g(W_a)]-a^2\,\E[g'(W_a)] .
 \]
-Take $g(w)=\sin(uw)$ with $u>0$ and write $D(u)$ for its defect. From $\E e^{iusZ}=e^{-s^2u^2/2}$ and the addition formulas, $\E[\varepsilon\sin(uW_a)]=\sin(au)\,e^{-s^2u^2/2}$ and $\E[\cos(uW_a)]=\cos(au)\,e^{-s^2u^2/2}$. Therefore
+Take $g(w)=\sin(uw)/u$ with frequency $u>0$, and write $D_a(u)$ for the defect of $W_a$ at this $g$. Dividing by $u$ keeps $|g'|\le1$, so frequencies can be compared. From $\E e^{iusZ}=e^{-s^2u^2/2}$ and the addition formulas, $\E[\varepsilon\sin(uW_a)]=\sin(au)\,e^{-s^2u^2/2}$ and $\E[\cos(uW_a)]=\cos(au)\,e^{-s^2u^2/2}$. Therefore
 \begin{equation}\label{eq:D}
 \begin{aligned}
-D(u)&=\E[W_a\sin(uW_a)]-u\,\E[\cos(uW_a)]\\
-&=a\,e^{-(1-a^2)u^2/2}\big(\sin(au)-au\cos(au)\big).
+D_a(u)&=\tfrac1u\,\E[W_a\sin(uW_a)]-\E[\cos(uW_a)]\\
+&=\tfrac au\,e^{-(1-a^2)u^2/2}\big(\sin(au)-au\cos(au)\big).
 \end{aligned}
 \end{equation}
 
 \paragraph{Reading the formula.}
-Since $\sin x-x\cos x=\int_0^xt\sin t\dd t$, the defect is strictly positive for $0<u<\pi/a$ when $a>0$: every non-Gaussian member of the family is detected. The same integral and $|\sin t|\le t$ give $|D(u)|\le a^4u^3/3$, so the defect disappears at rate $a^4$ as $W_a$ approaches the Gaussian. \Cref{fig:defect} shows $D(u)$ for five values of $a$; at $u=2$ the two sides of \eqref{eq:conv} and their difference are as follows.
+Since $\sin x-x\cos x=\int_0^xt\sin t\dd t$, the defect is strictly positive for $0<u<\pi/a$ when $a>0$: every non-Gaussian member of the family is detected. The same integral and $|\sin t|\le t$ give $|D_a(u)|\le a^4u^2/3$, so at each frequency the defect vanishes at least as fast as $a^4$ when $a\to0$. For fixed $a<1$ the exponential factor removes it at high frequencies; for $a=1$ there is no such factor and the defect keeps oscillating. \Cref{fig:defect} shows $D_a(u)$, and at $u=2$ the two sides of \eqref{eq:conv} and their difference are as follows.
 
 \begin{center}
 \small
 \begin{tabular}{@{}cccc@{}}
 \toprule
-\SAIMTableHead{$a$} & \SAIMTableHead{$\E[W_a\sin(2W_a)]$} & \SAIMTableHead{$2\,\E[\cos(2W_a)]$} & \SAIMTableHead{$D(2)$}\\
+\SAIMTableHead{$a$} & \SAIMTableHead{$\tfrac12\E[W_a\sin(2W_a)]$} & \SAIMTableHead{$\E[\cos(2W_a)]$} & \SAIMTableHead{$D_a(2)$}\\
 \midrule
-$1$ & $0.9093$ & $-0.8323$ & $1.7416$\\
-$0.95$ & $0.6878$ & $-0.5320$ & $1.2199$\\
-$0.9$ & $0.5403$ & $-0.3107$ & $0.8511$\\
-$0.8$ & $0.3790$ & $-0.0284$ & $0.4074$\\
-$0$ & $0.2707$ & $0.2707$ & $0.0000$\\
+$1$ & $0.4546$ & $-0.4161$ & $0.8708$\\
+$0.9$ & $0.2702$ & $-0.1554$ & $0.4255$\\
+$0.8$ & $0.1895$ & $-0.0142$ & $0.2037$\\
+$0.5$ & $0.1374$ & $0.1206$ & $0.0168$\\
+$0$ & $0.1353$ & $0.1353$ & $0.0000$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{figure}[tbp]
 \centering
-\begin{tikzpicture}[x=2.4cm,y=1.6cm,font=\footnotesize]
-  \definecolor{pcrimson}{HTML}{DC143C}
-  \definecolor{pgoldenrod}{HTML}{DAA520}
-  \definecolor{pforest}{HTML}{228B22}
-  \definecolor{psteel}{HTML}{4682B4}
-  \foreach \x in {0,1,2,3,4}
-    \draw[black] (\x,-0.4) -- (\x,-0.46) node[below,text=black] {$\x$};
-  \foreach \y in {0,1,2,3}
-    \draw[black] (0,\y) -- (-0.04,\y) node[left,text=black] {$\y$};
-  \node[text=black] at (2,-0.98) {frequency $u$ of the test function $\sin(uw)$};
-  \node[text=black,rotate=90] at (-0.38,1.55) {defect $D(u)$};
-  \draw[black,thick] (0,0) -- (4,0);
-  \draw[psteel,thick,domain=0:4,samples=120] plot
-    (\x,{0.8*exp(-0.18*\x*\x)*(sin(0.8*\x r)-0.8*\x*cos(0.8*\x r))});
-  \draw[pforest,thick,domain=0:4,samples=120] plot
-    (\x,{0.9*exp(-0.095*\x*\x)*(sin(0.9*\x r)-0.9*\x*cos(0.9*\x r))});
-  \draw[pgoldenrod,thick,domain=0:4,samples=120] plot
-    (\x,{0.95*exp(-0.04875*\x*\x)*(sin(0.95*\x r)-0.95*\x*cos(0.95*\x r))});
-  \draw[pcrimson,thick,domain=0:4,samples=120] plot
-    (\x,{sin(\x r)-\x*cos(\x r)});
-  \draw[black] (0,-0.4) rectangle (4,3.5);
-  \node[text=pcrimson,anchor=south east] at (2.4,2.5) {$a=1$ (fair sign)};
-  \node[text=pgoldenrod!75!black,anchor=south] at (3.0,1.82) {$a=0.95$};
-  \node[text=pforest,anchor=south] at (2.95,1.13) {$a=0.9$};
-  \node[text=psteel,anchor=south] at (2.85,0.42) {$a=0.8$};
-  \node[text=black,anchor=north] at (3.2,-0.03) {$a=0$ (Gaussian)};
+\begin{tikzpicture}[x=0.93cm,y=2.15cm,font=\footnotesize]
+  \foreach \a in {0,0.5,0.6,0.7,0.8,0.9,0.95,1} {
+    \pgfmathsetmacro{\g}{0.78*(1-\a*\a*\a*\a)}
+    \definecolor{curve}{gray}{\g}
+    \draw[curve,line width=1pt,domain=0.02:10,samples=240,smooth] plot
+      (\x,{(\a/\x)*exp(-(1-\a*\a)*\x*\x/2)*(sin(\a*\x r)-\a*\x*cos(\a*\x r))});
+  }
+  \draw[black] (0,-1.2) rectangle (10,1.25);
+  \foreach \x in {0,2,4,6,8,10}
+    \draw[black] (\x,-1.2) -- (\x,-1.24) node[below,text=black] {$\x$};
+  \foreach \y in {-1,-0.5,0,0.5,1}
+    \draw[black] (0,\y) -- (-0.1,\y) node[left,text=black] {$\y$};
+  \node[text=black] at (5,-1.56) {frequency $u$ of the test function $\sin(uw)/u$};
+  \node[text=black,rotate=90] at (-1.15,0.025) {defect $D_a(u)$};
+  \node[text=black,anchor=west] at (3.95,0.8) {$a=1$ (random sign)};
+  \node[text=black,anchor=north] at (2.1,-0.05) {$a=0$ (Gaussian)};
+  \shade[bottom color=black!22,top color=black] (10.45,-1.2) rectangle (10.75,1.25);
+  \draw[black] (10.45,-1.2) rectangle (10.75,1.25);
+  \foreach \a in {0,0.5,0.6,0.7,0.8,0.9,0.95,1}
+    \draw[black] (10.75,{-1.2+2.45*\a*\a*\a*\a}) -- (10.85,{-1.2+2.45*\a*\a*\a*\a}) node[right,text=black] {$\a$};
+  \node[text=black] at (10.6,1.38) {$a$};
 \end{tikzpicture}
-\caption{Defect $D(u)$ of $W_a=a\varepsilon+\sqrt{1-a^2}\,Z$ at the test function $\sin(uw)$, from \eqref{eq:D}. All five variables have mean $0$ and variance $1$. The defect is zero at every $u$ only for the Gaussian, $a=0$, and tends to zero as $a\to0$.}
+\caption{Defect $D_a(u)$ of $W_a=a\varepsilon+\sqrt{1-a^2}\,Z$ at the test function $\sin(uw)/u$, from \eqref{eq:D}, for the values of $a$ marked on the grey bar. Every $W_a$ has mean $0$ and variance $1$. Only the Gaussian, $a=0$, has zero defect at every $u$.}
 \label{fig:defect}
 \end{figure}
 
 % =====================================================================
 \SecCheck
 
-Row 1 uses exact rational moments from the series of $\E e^{tZ}=e^{t^2/2}$, row 6 a Gauss--Hermite rule that is exact for this polynomial, and row 9 a finite difference of the numerically computed $f_h$; the other rows use adaptive quadrature. A pair gives the left and right sides of \eqref{eq:main}, \eqref{eq:multi} or the first equality in \eqref{eq:transfer}.
+Row 1 uses exact rational moments from the series of $\E e^{tZ}=e^{t^2/2}$, row 6 a Gauss--Hermite rule that is exact for this polynomial, and row 9 a finite difference of the computed $f_h$; the others use adaptive quadrature. A pair gives the left and right sides.
 
 \begin{center}
 \small
@@ -342,12 +337,12 @@ $g(z)=\ind{z>0}$: $\E[Zg(Z)]$ & $0.398942$ & $0.398942$\\
 $g(x)=x_1x_2^2$: both sides of \eqref{eq:multi} & $(8,4)$ & $(8,4)$, $(8,4)$\\
 $g=\sin$: $\Var g(Z)$ & $0.432332$ & $0.432332$\\
 $g=\sin$: $\E[g'(Z)^2]$ & $0.567668$ & $0.567668$\\
-$h=\cos$, $W_{4/5}$: both sides of \eqref{eq:transfer} & $-0.024592$ & $-0.024592$, $-0.024592$\\
+$h=\cos$, $W_{4/5}$: first equality in \eqref{eq:transfer} & $-0.024592$ & $-0.024592$, $-0.024592$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Rows 2--4 have a kink, an unbounded derivative and fast growth; their exact values are $1-\Phi(1)$, $2^{3/4}\Gamma(\tfrac54)/\sqrt\pi$ (substitute $t=z^2/2$ in $\E|Z|^{3/2}$) and $2\sqrt2$ (as $e^{z^2/4}\varphi(z)$ is $\sqrt2$ times the $\Normal(0,2)$ density). Row 5 is the jump, with exact value $\varphi(0)$ and $\E[g'(Z)]=0$. In row 6, $\mu=(1,-1)$, $\Sigma$ has rows $(2,1)$ and $(1,3)$, and $\E[\nabla g(X)]=(4,0)$. Rows 7 and 8 are $\tfrac12(1\mp e^{-2})$, consistent with \eqref{eq:poincare}. In row 9, $\E h(W_a)-\E h(Z)=\cos(a)\,e^{-(1-a^2)/2}-e^{-1/2}$.
+Rows 2--4 test a kink, an unbounded derivative and fast growth; the exact values are $1-\Phi(1)$, $2^{3/4}\Gamma(\tfrac54)/\sqrt\pi$ (substitute $t=z^2/2$ in $\E|Z|^{3/2}$) and $2\sqrt2$ (as $e^{z^2/4}\varphi(z)$ is $\sqrt2$ times the $\Normal(0,2)$ density). Row 5 is the jump: $\varphi(0)$, against $\E[g'(Z)]=0$. In row 6, $\mu=(1,-1)$, $\Sigma$ has rows $(2,1)$ and $(1,3)$, and $\E[\nabla g(X)]=(4,0)$. Rows 7 and 8 are $\tfrac12(1\mp e^{-2})$. In row 9, $\E h(W_a)-\E h(Z)=\cos(a)\,e^{-(1-a^2)/2}-e^{-1/2}$.
 
 \paragraph{Code.} Every number in the two tables is printed by \texttt{code/check.py} (\cref{lst:check}; run \texttt{python3 code/check.py}), whose docstring gives the requirements.
 
