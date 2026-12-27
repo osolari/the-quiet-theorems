@@ -1,10 +1,14 @@
-Title (The Quiet Theorems No. NN): [link]
-One-sentence hook: what the attached plot shows and why it is surprising.
+Stein's lemma (The Quiet Theorems No. 02): [link]
+Plotted: D(u) = E[W sin(uW)] − u E[cos(uW)] for five variables W, all with mean 0 and variance 1. It is zero for every u only for the Gaussian.
 
-Originator (Year) showed that
-formula
-under <the weakest condition>. What the symbols are.
+Stein (1981) showed that
+E[Z g(Z)] = E[g′(Z)]
+for Z standard normal and every g that is the integral of its derivative with E|g′(Z)| < ∞. Kinks, unbounded derivatives and fast growth are all allowed.
 
-What it means in words, and the familiar fact it sharpens.
+In words: averaged against a Gaussian, multiplying by Z does the work of differentiating. This is integration by parts, with no boundary condition to check.
 
-One consequence, with its attribution (Author, Year).
+The converse is the surprise (Stein, 1986): if E[W g(W)] = E[g′(W)] for every bounded g with a bounded continuous derivative, then W is standard normal. One identity characterises the distribution.
+
+The plot tests g(w) = sin(uw) on W = aε + √(1 − a²) Z, where ε is a fair random sign independent of Z. At a = 1, W is the sign itself; as a falls to 0, W becomes Gaussian and D shrinks to zero.
+
+One consequence, in one step: Var g(Z) ≤ E[g′(Z)²], with equality only for straight lines (Chernoff, 1981).

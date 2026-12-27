@@ -26,7 +26,7 @@ Note: SURE (2) rests on Stein's lemma (16). Decided 26 Dec 2026: run the arc Ste
 | 13 | Lindeberg's swapping proof of the CLT | Replace summands by Gaussians one at a time; Taylor to third order | 4 | 4 | 5 | 4 | 17 | Queued |
 | 14 | Johnson–Lindenstrauss via concentration | k = O(ε⁻² log n) random projections preserve all pairwise distances | 3 | 4 | 5 | 5 | 17 | Queued |
 | 15 | Fisher information is curvature of KL | KL(p_θ ‖ p_{θ+δ}) = ½ δᵀ I(θ) δ + o(‖δ‖²) | 3 | 5 | 4 | 5 | 17 | Queued |
-| 16 | Stein's lemma | E[Z g(Z)] = E[g'(Z)], and this characterises the Gaussian | 3 | 5 | 4 | 5 | 17 | Drawn (No. 02, skeleton) |
+| 16 | Stein's lemma | E[Z g(Z)] = E[g'(Z)], and this characterises the Gaussian | 3 | 5 | 4 | 5 | 17 | Drafted (No. 02) |
 | 17 | Inspection paradox | The interval covering a random time has mean E[L²]/E[L] ≥ E[L] | 5 | 5 | 3 | 3 | 16 | Queued |
 | 18 | Attainable correlations (Fréchet–Hoeffding) | Two lognormals can never have correlation −1 (touched on in No. 00) | 5 | 4 | 4 | 3 | 16 | Queued |
 | 19 | Efron–Stein inequality | Var f(X) ≤ ½ Σ E[(f(X) − f(X^(i)))²] | 4 | 4 | 4 | 4 | 16 | Queued |

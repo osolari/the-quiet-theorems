@@ -25,7 +25,7 @@ How the series is built: repository layout, commands, pinned toolchain and the G
 |---|---|---|---|---|---|
 | 00 | Hoeffding's covariance identity | Published 9 Nov 2026 as *Probability Notes* No. 00; revised 18 Nov 2026 as The Quiet Theorems No. 00, proofs expanded ([Substack](https://omidsolari.substack.com/p/probability-notes-no-00-hoeffdings)) | [article](posts/00-hoeffding/substack/article.md) | [A4](posts/00-hoeffding/pdf/qt-00-hoeffding.pdf), [screen](posts/00-hoeffding/pdf/qt-00-hoeffding-screen.pdf) | [ipynb](posts/00-hoeffding/notebook.ipynb) |
 | 01 | De Bruijn's identity | Published 18 Nov 2026 ([Substack](https://omidsolari.substack.com/p/the-quiet-theorems-no-01-de-bruijns)) | [article](posts/01-debruijn/substack/article.md) | [A4](posts/01-debruijn/pdf/qt-01-debruijn.pdf), [screen](posts/01-debruijn/pdf/qt-01-debruijn-screen.pdf) | [ipynb](posts/01-debruijn/notebook.ipynb) |
-| 02 | Stein's lemma | Skeleton set up 26 Dec 2026; in development | | | |
+| 02 | Stein's lemma | Drafted 26 Dec 2026, awaiting approval | [article](posts/02-stein/substack/article.md) | [A4](posts/02-stein/pdf/qt-02-stein.pdf), [screen](posts/02-stein/pdf/qt-02-stein-screen.pdf) | [ipynb](posts/02-stein/notebook.ipynb) |
 
 Published links (Substack, X, Pages) and Substack details are pinned in each post's `meta.json` and `README.md`. No. 00 is the reference post.
 

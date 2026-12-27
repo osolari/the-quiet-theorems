@@ -5,7 +5,7 @@
   "prefix": "qt",
   "package_frozen": false,
   "status": "draft",
-  "date": "YYYY-MM-DD",
+  "date": "2026-12-28",
   "links": {
     "x_post": "",
     "substack": "",
@@ -15,10 +15,10 @@
     "url": "",
     "published": "",
     "audience": "everyone",
-    "editor": "",
-    "draft_id": null,
+    "editor": "https://omidsolari.substack.com/publish/post/231069356",
+    "draft_id": 231069356,
     "pdf_attachment": "",
-    "pdf_attached": "pdf/qt-NN-SLUG.pdf",
+    "pdf_attached": "pdf/qt-02-stein.pdf",
     "images": {},
     "byline": "Omid Solari",
     "frozen": false
